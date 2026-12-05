@@ -1,70 +1,34 @@
-# Getting Started with Create React App
+# Lights
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Jogo de memória feito de luz, sombra e cliques de interruptor.
 
-## Available Scripts
+Puxe a cordinha, observe a sequência em que as lâmpadas acendem e repita. Um erro apaga a luz e encerra a partida. Cada rodada vale 20 pontos e as sequências crescem de 2 até 16 lâmpadas. Puxe a cordinha durante a partida para pausar.
 
-In the project directory, you can run:
+## Rodar com Docker
 
-### `npm start`
+```bash
+docker compose up -d --build
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Abra <http://localhost:8080>. Para usar outra porta: `PORT=3000 docker compose up -d --build`. Para parar: `docker compose down`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+A tela se adapta a celulares (em pé ou deitado), tablets e monitores.
 
-### `npm test`
+## Desenvolvimento
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Requer Node 22.12 ou mais recente.
 
-### `npm run build`
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm test
+npm run build   # gera dist/
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Como funciona
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **Luz e sombra:** shader WebGL2 (`src/render/shader.js`). Cada lâmpada de vidro é translúcida, reflete as vizinhas e projeta uma sombra colorida; acesa, tinge a parede e faz sombras suaves. Sem WebGL2, o jogo usa um visual em CSS.
+- **Som:** sintetizado em tempo real com a Web Audio API (`src/audio/switchAudio.js`): interruptor, cordinha, um leve zumbido da rede e o desligamento no fim da partida.
+- **Regras:** funções puras em `src/game/rules.js`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Stack: React 19, Vite 8, Vitest e nginx.

@@ -1,0 +1,7 @@
+services:
+  lights:
+    build: .
+    image: lights:2.0.0
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
